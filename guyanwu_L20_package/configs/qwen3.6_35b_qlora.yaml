@@ -1,0 +1,49 @@
+### LLaMA-Factory 训练配置：Qwen3.6-35B-A3B + QLoRA（单张 L20 48G）
+### 用法：llamafactory-cli train configs/qwen3.6_35b_qlora.yaml
+### 注意：先把 model_name_or_path 改成 L20 上模型实际路径；dataset_dir 指向本包 dataset/
+
+### ===== 模型 =====
+model_name_or_path: /models/Qwen3.6-35B-A3B     # 改成实际路径（见交接文档"步骤2"）
+trust_remote_code: true
+
+### ===== 方法：QLoRA 4bit =====
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+quantization_bit: 4          # QLoRA：35B 4bit 约 21G 权重，单 L20 44G 可训
+quantization_method: bnb
+
+### ===== 数据 =====
+dataset_dir: ./dataset       # 内含 dataset_info.json + jsonl
+dataset: guyanwu_sft         # 增强后改为 guyanwu_sft_plus（见交接文档"步骤3.2"）
+template: qwen               # 若 LLaMA-Factory 已支持 qwen3，可用 qwen3
+cutoff_len: 1024
+max_samples: 100000
+overwrite_cache: true
+preprocessing_num_workers: 8
+
+### ===== 训练超参 =====
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16     # 有效 batch=16
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+gradient_checkpointing: true
+max_grad_norm: 1.0
+
+### ===== 保存与日志 =====
+output_dir: ./output/guyanwu-qwen36-qlora
+logging_steps: 10
+save_steps: 200
+plot_loss: true
+save_total_limit: 3
+val_size: 0.02
+per_device_eval_batch_size: 1
+eval_strategy: steps
+eval_steps: 200

@@ -1,0 +1,19 @@
+[Unit]
+Description=Guyanwu TEN Turn Detection (Qwen2.5-7B intent/turn) on :9895
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/guyanwu/voice_test/ten_turn
+Environment=CUDA_VISIBLE_DEVICES=4
+Environment=TEN_MODEL=/opt/guyanwu/voice_test/models/TEN_Turn_Detection
+Environment=TEN_PORT=9895
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+SELinuxContext=unconfined_u:unconfined_r:unconfined_t:s0
+ExecStart=/root/miniconda3/envs/guyanwu-turndetect/bin/python /opt/guyanwu/voice_test/ten_turn/serve.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

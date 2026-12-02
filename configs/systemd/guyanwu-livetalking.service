@@ -1,0 +1,18 @@
+[Unit]
+Description=Guyanwu LiveTalking digital human (WebRTC) on :8020
+After=network-online.target docker.service guyanwu-tts.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+SELinuxContext=unconfined_u:unconfined_r:unconfined_t:s0
+WorkingDirectory=/opt/guyanwu/voice_test/LiveTalking
+Environment=CUDA_VISIBLE_DEVICES=7
+ExecStart=/root/miniconda3/envs/livetalking/bin/python app.py --transport webrtc --model wav2lip --avatar_id guyanwu --tts gpt-sovits --TTS_SERVER http://127.0.0.1:9884 --REF_FILE /opt/guyanwu/voice_test/guyanwu_ref8s.wav --REF_TEXT 一字不可改多一笔则冗余少一笔则乏力日之落终卷 --listenport 8020
+Restart=always
+RestartSec=10
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

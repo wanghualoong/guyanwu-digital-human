@@ -1,0 +1,22 @@
+{
+  "guyanwu_sft": {
+    "file_name": "guyanwu_sft.jsonl",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output",
+      "system": "system"
+    }
+  },
+  "guyanwu_sft_final": {
+    "file_name": "guyanwu_sft_final.jsonl",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output",
+      "system": "system"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+[Unit]
+Description=Guyanwu TTS (CosyVoice3 cloned voice) on :9881
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+SELinuxContext=unconfined_u:unconfined_r:unconfined_t:s0
+WorkingDirectory=/opt/guyanwu/voice_test/CosyVoice
+Environment=CUDA_VISIBLE_DEVICES=7
+Environment=PYTHONPATH=/opt/guyanwu/voice_test/CosyVoice:/opt/guyanwu/voice_test/CosyVoice/third_party/Matcha-TTS
+Environment=MODELSCOPE_CACHE=/root/.cache/modelscope
+ExecStart=/root/miniconda3/envs/cosyvoice/bin/python /opt/guyanwu/voice_test/tts_server.py
+Restart=always
+RestartSec=10
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

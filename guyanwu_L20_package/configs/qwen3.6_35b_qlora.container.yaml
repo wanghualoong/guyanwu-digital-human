@@ -1,0 +1,51 @@
+### LLaMA-Factory 训练配置：Qwen3.6-35B-A3B + QLoRA（L20，容器内执行）
+### 用法（在宿主机）：docker exec -w /app llamafactory llamafactory-cli train /app/data/guyanwu/train_qlora.yaml
+### 路径均为【容器内】路径。GPU 由容器限定为宿主 GPU7（容器内显示为 cuda:0）。
+
+### ===== 模型 =====
+model_name_or_path: /app/data/models/Qwen3.6-35B-A3B
+trust_remote_code: true
+
+### ===== 方法：QLoRA 4bit =====
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+quantization_bit: 4
+quantization_method: bnb
+
+### ===== 数据 =====
+dataset_dir: /app/data/guyanwu
+dataset: guyanwu_sft
+template: qwen3_5_nothink     # 该模型为 qwen3_5_moe 架构；nothink 避免输出 <think> 影响下游 TTS
+cutoff_len: 1024
+max_samples: 100000
+overwrite_cache: true
+preprocessing_num_workers: 8
+dataloader_num_workers: 4
+
+### ===== 训练超参 =====
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+gradient_checkpointing: true
+max_grad_norm: 1.0
+
+### ===== 保存与日志 =====
+output_dir: /app/output/guyanwu-qwen36-qlora
+logging_steps: 10
+save_steps: 200
+plot_loss: true
+save_total_limit: 3
+val_size: 0.02
+per_device_eval_batch_size: 1
+eval_strategy: steps
+eval_steps: 200
+report_to: none

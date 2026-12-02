@@ -1,0 +1,19 @@
+[Unit]
+Description=Guyanwu GPT-SoVITS api_v2 (cloned voice) on :9884
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+SELinuxContext=unconfined_u:unconfined_r:unconfined_t:s0
+WorkingDirectory=/opt/guyanwu/voice_test/GPT-SoVITS
+Environment=CUDA_VISIBLE_DEVICES=7
+Environment=LD_LIBRARY_PATH=/root/miniconda3/envs/gptsovits/lib
+ExecStart=/root/miniconda3/envs/gptsovits/bin/python api_v2.py -a 0.0.0.0 -p 9884 -c GPT_SoVITS/configs/tts_infer.yaml
+Restart=always
+RestartSec=10
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

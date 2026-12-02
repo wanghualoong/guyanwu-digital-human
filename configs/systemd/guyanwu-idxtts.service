@@ -1,0 +1,19 @@
+[Unit]
+Description=Guyanwu IndexTTS2 TTS (cloned voice, /inference_zero_shot) on :9883
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+SELinuxContext=unconfined_u:unconfined_r:unconfined_t:s0
+WorkingDirectory=/opt/guyanwu/voice_test/index-tts
+Environment=CUDA_VISIBLE_DEVICES=7
+Environment=HF_ENDPOINT=https://hf-mirror.com
+ExecStart=/opt/guyanwu/voice_test/index-tts/.venv/bin/python idxtts_server.py
+Restart=always
+RestartSec=10
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

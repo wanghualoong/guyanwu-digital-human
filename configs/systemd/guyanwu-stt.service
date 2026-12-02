@@ -1,0 +1,20 @@
+[Unit]
+Description=Guyanwu STT (FireRedASR2-LLM fp16) on :9882
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+SELinuxContext=unconfined_u:unconfined_r:unconfined_t:s0
+WorkingDirectory=/opt/guyanwu/voice_test/FireRedASR2S
+Environment=CUDA_VISIBLE_DEVICES=7
+Environment=PYTHONPATH=/opt/guyanwu/voice_test/FireRedASR2S:/opt/guyanwu/voice_test/FireRedASR2S/fireredasr2s
+Environment="STT_HOTWORDS=顾炎武、亭林先生、宁人、黄宗羲、王夫之、方以智、傅山、归庄、李颙、日知录、天下郡国利病书、音学五书、亭林诗文集、金石文字记、肇域志、求古录、历代帝王宅京记、左传杜解补正、九经误字、经世致用、行己有耻、博学于文、天下兴亡、匹夫有责、空谈心性、朴学、实学、明道救世、寓封建于郡县之中、保国保天下、明末清初、昆山、千墩、江左、钱笠、昆山杜克大学、杜克大学、Duke Kunshan University、Duke Kunshan、DKU、EVC、Executive Vice Chancellor、学术事务副校长、Vice Chancellor for Academic Affairs、VCAA、麦非文、Scott MacEachern"
+ExecStart=/root/miniconda3/envs/firered/bin/python /opt/guyanwu/voice_test/stt_server.py
+Restart=always
+RestartSec=10
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

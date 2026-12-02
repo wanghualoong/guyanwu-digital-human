@@ -1,0 +1,49 @@
+### LLaMA-Factory 训练配置：Qwen3.6-35B-A3B + LoRA(bf16) + DeepSpeed ZeRO-3（4×L20: GPU0-3）
+### 用法：见 scripts 启动命令（FORCE_TORCHRUN=1, CUDA_VISIBLE_DEVICES=0,1,2,3）
+### 不再用 bnb 4bit：MoE 专家层 bnb 量化不了，单卡装不下；改 bf16 全精度 + ZeRO-3 分片到 4 卡。
+
+### ===== 模型 =====
+model_name_or_path: /app/data/models/Qwen3.6-35B-A3B
+trust_remote_code: true
+
+### ===== 方法：LoRA(bf16, 不量化) =====
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all          # 4卡显存充足，全模块挂LoRA以求最佳人设拟合
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+### ===== 分布式：DeepSpeed ZeRO-3（参数/梯度/优化器分片到4卡）=====
+deepspeed: /app/examples/deepspeed/ds_z3_config.json
+
+### ===== 数据 =====
+dataset_dir: /app/data/guyanwu
+dataset: guyanwu_sft_final   # 基线2684 + DeepSeek-V4-Pro改写增强，合并去重后 4978 条
+template: qwen3_5_nothink     # qwen3_5_moe 架构；nothink 避免输出 <think> 影响下游 TTS
+cutoff_len: 1024
+max_samples: 100000
+overwrite_cache: true
+preprocessing_num_workers: 8
+dataloader_num_workers: 4
+
+### ===== 训练超参 =====
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 2      # 有效 batch = 4 × 2 × 4卡 = 32；ZeRO-3 通信受限，加大batch摊薄all-gather
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+gradient_checkpointing: true
+max_grad_norm: 1.0
+
+### ===== 保存与日志 =====
+output_dir: /app/output/guyanwu-qwen36-lora
+logging_steps: 5
+save_steps: 100
+plot_loss: true
+save_total_limit: 3
+val_size: 0
+report_to: none

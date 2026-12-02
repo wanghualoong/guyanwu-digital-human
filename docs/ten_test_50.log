@@ -1,0 +1,79 @@
+用例总数 = 50  (wait8/unfin7/短10/中13/长12)
+  ...10/50 done (19s)
+  [barge-in] POST /interrupt -> UE 收到 interrupt 帧: 1
+  ...20/50 done (73s)
+  [barge-in] POST /interrupt -> UE 收到 interrupt 帧: 1
+  ...30/50 done (136s)
+  [barge-in] POST /interrupt -> UE 收到 interrupt 帧: 1
+  ...40/50 done (207s)
+  [barge-in] POST /interrupt -> UE 收到 interrupt 帧: 1
+  ...50/50 done (289s)
+
+================ 明细 ================
+ 1 [W] exp=wait       got=wait       ASR=○ ans=  0  0.3s | 送:闭嘴 | 收:闭嘴
+ 2 [W] exp=wait       got=finished   ASR=× ans= 73  4.0s | 送:别说了 | 收:你输了
+ 3 [W] exp=wait       got=wait       ASR=○ ans=  0  0.3s | 送:等一下 | 收:等一下
+ 4 [W] exp=wait       got=wait       ASR=○ ans=  0  0.2s | 送:停 | 收:停
+ 5 [W] exp=wait       got=wait       ASR=○ ans=  0  0.3s | 送:先别说 | 收:先别说
+ 6 [W] exp=wait       got=wait       ASR=○ ans=  0  0.3s | 送:你安静点 | 收:你安静点
+ 7 [W] exp=wait       got=wait       ASR=○ ans=  0  0.2s | 送:打住 | 收:打住
+ 8 [W] exp=wait       got=wait       ASR=○ ans=  0  0.4s | 送:别念了我想想 | 收:别念了我想想
+ 9 [U] exp=unfinished got=finished   ASR=○ ans= 50  4.2s | 送:我想问一下 | 收:我想问一下
+10 [U] exp=unfinished got=finished   ASR=○ ans= 50  4.3s | 送:请问您对 | 收:请问您对
+11 [U] exp=unfinished got=finished   ASR=○ ans= 76  5.1s | 送:就是那个经世致用 | 收:就是那个经世致用
+12 [U] exp=unfinished got=finished   ASR=× ans= 97  5.5s | 送:我听说您写过 | 收:我听说你写过
+13 [U] exp=unfinished got=finished   ASR=○ ans= 81  4.8s | 送:您觉得天下兴亡这个 | 收:您觉得天下兴亡这个
+14 [U] exp=unfinished got=finished   ASR=○ ans= 47  3.8s | 送:我有个问题就是关于 | 收:我有个问题就是关于
+15 [U] exp=unfinished got=finished   ASR=○ ans= 62  3.9s | 送:那个您能不能给我 | 收:那个您能不能给我
+16 [S] exp=finished   got=finished   ASR=○ ans= 50  3.2s | 送:你好 | 收:你好
+17 [S] exp=finished   got=finished   ASR=○ ans= 83  5.4s | 送:你是谁 | 收:你是谁
+18 [S] exp=finished   got=finished   ASR=○ ans= 30  3.5s | 送:您贵姓 | 收:您贵姓
+19 [S] exp=finished   got=finished   ASR=○ ans= 93  5.8s | 送:何为学问 | 收:何为学问
+20 [S] exp=finished   got=finished   ASR=× ans=130  6.8s | 送:讲讲日知录 | 收:讲讲日之露
+21 [S] exp=finished   got=finished   ASR=○ ans= 71  5.7s | 送:您多大了 | 收:您多大了
+22 [S] exp=finished   got=finished   ASR=○ ans= 38  3.6s | 送:在吗 | 收:在吗
+23 [S] exp=finished   got=finished   ASR=○ ans= 45  4.2s | 送:顾炎武 | 收:顾炎武
+24 [S] exp=finished   got=finished   ASR=○ ans= 79  5.6s | 送:你会啥 | 收:你会啥
+25 [S] exp=finished   got=finished   ASR=○ ans= 63  4.6s | 送:早上好 | 收:早上好
+26 [M] exp=finished   got=finished   ASR=○ ans=117  7.1s | 送:什么是经世致用 | 收:什么是经世致用
+27 [M] exp=finished   got=finished   ASR=○ ans=104  6.3s | 送:您对读书有什么看法 | 收:您对读书有什么看法
+28 [M] exp=finished   got=finished   ASR=○ ans=111  6.6s | 送:天下兴亡匹夫有责什么意思 | 收:天下兴亡匹夫有责什么意思
+29 [M] exp=finished   got=finished   ASR=× ans=121  8.3s | 送:您为什么反对空谈心性 | 收:你为什么反对空台西进
+30 [M] exp=finished   got=finished   ASR=○ ans= 80  5.0s | 送:您是哪个朝代的人 | 收:您是哪个朝代的人
+31 [M] exp=finished   got=finished   ASR=○ ans= 84  5.7s | 送:能给年轻人一些建议吗 | 收:能给年轻人一些建议吗
+32 [M] exp=finished   got=finished   ASR=○ ans=113  6.6s | 送:您最得意的著作是什么 | 收:您最得意的著作是什么
+33 [M] exp=finished   got=finished   ASR=○ ans= 92  7.0s | 送:如何理解行己有耻 | 收:如何理解行己有耻
+34 [M] exp=finished   got=finished   ASR=○ ans= 86  5.8s | 送:您怎么看待做学问 | 收:您怎么看待做学问
+35 [M] exp=finished   got=finished   ASR=○ ans= 88  6.1s | 送:您对当今教育怎么看 | 收:您对当今教育怎么看
+36 [M] exp=finished   got=finished   ASR=× ans=104  6.4s | 送:您和黄宗羲什么关系 | 收:你和黄宗羲什么关系
+37 [M] exp=finished   got=finished   ASR=○ ans= 86  7.3s | 送:博学于文是什么意思 | 收:博学于文是什么意思
+38 [M] exp=finished   got=finished   ASR=× ans= 93  6.2s | 送:您为何主张经世致用 | 收:你为何主张经世致用
+39 [L] exp=finished   got=finished   ASR=× ans= 87  5.8s | 送:先生您好我一直仰慕您的学问请 | 收:先生你好我一直仰慕您的学问请
+40 [L] exp=finished   got=finished   ASR=○ ans= 98  7.2s | 送:您生活在明末清初动荡年代经历 | 收:您生活在明末清初动荡年代经历
+41 [L] exp=finished   got=finished   ASR=× ans=109  9.5s | 送:现在很多年轻人读书只为考试和 | 收:现在很多年轻人读书只为考试和
+42 [L] exp=finished   got=finished   ASR=○ ans=100  6.2s | 送:您提出的天下兴亡匹夫有责这句 | 收:您提出的天下兴亡匹夫有责这句
+43 [L] exp=finished   got=finished   ASR=× ans=106  6.5s | 送:我最近在读日知录感觉内容非常 | 收:我最近在读日之路感觉内容非常
+44 [L] exp=finished   got=finished   ASR=○ ans= 87  6.4s | 送:如果让您给现在的大学生讲一堂 | 收:如果让您给现在的大学生讲一堂
+45 [L] exp=finished   got=finished   ASR=○ ans= 85  7.7s | 送:您一生游历天下遍访名山大川这 | 收:您一生游历天下遍访名山大川这
+46 [L] exp=finished   got=finished   ASR=× ans=110  7.2s | 送:很多人说您是清代朴学的开山鼻 | 收:很多人说您是清代谱学的开山鼻
+47 [L] exp=finished   got=finished   ASR=○ ans= 73  6.1s | 送:在您看来一个真正的读书人应该 | 收:在您看来一个真正的读书人应该
+48 [L] exp=finished   got=finished   ASR=○ ans= 80  6.3s | 送:您年轻时也参加过科举后来为什 | 收:您年轻时也参加过科举后来为什
+49 [L] exp=finished   got=finished   ASR=× ans= 93  8.1s | 送:面对国家危难时您认为普通百姓 | 收:面对国家危难时你认为普通百姓
+50 [L] exp=finished   got=finished   ASR=○ ans= 78  5.4s | 送:请用最简单的话给完全不懂国学 | 收:请用最简单的话给完全不懂国学
+
+================ 汇总 ================
+总用时 289s, 平均 /voice_in 时延 5.1s (min0.2/max9.5)
+ASR 完全一致: 39/50 = 78%
+回答符合预期(该答的答了/该停的停了): 49/50 = 98%
+
+TEN 混淆(期望 -> 实际):
+  wait       -> finished:1, wait:7
+  unfinished -> finished:7
+  finished   -> finished:35
+
+★ 安全: 正常句被误判 wait(会吞回答) = 0  | 真 wait 被漏(该停没停) = 1
+
+================ WS 帧统计(网关->UE) ================
+  共收到 104 帧: interrupt:11, user:50, bot:43
+  声学 barge-in 次数 POST /interrupt = 4
+DONE
